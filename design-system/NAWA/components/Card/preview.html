@@ -1,0 +1,30 @@
+<!-- @dsCard group="Content" height=410 subtitle="Sharp service cards, hairline edge, gold-deep on hover" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Card — preview</title>
+<style>
+  html,body{margin:0;background:var(--black);color:var(--white);font-family:var(--font-sans);}
+  #root{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:40px;}
+  .scale{position:relative;overflow:hidden;flex:none;}
+  .scale>div{transform-origin:0 0;position:absolute;top:0;left:0;}
+  .cap{font-size:11px;line-height:16px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-muted);margin-top:8px;}
+</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var N = window.NAWA, h = React.createElement;
+  // shows a fixed-size artboard at a reduced scale, with a caption
+  function S(w, ht, s, el, cap) {
+    return h('div', null,
+      h('div', { className: 'scale', style: { width: w * s + 'px', height: ht * s + 'px' } }, h('div', { style: { transform: 'scale(' + s + ')' } }, el)),
+      cap ? h('div', { className: 'cap' }, cap) : null);
+  }
+  var more = h(N.Button, { variant: 'ghost', size: 'sm' }, 'Learn more');
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    h(N.Card, { index: '01', title: 'AI Legal Assistant', footer: more }, 'Drafts, research and summaries in Arabic, checked against Iraqi law. Your lawyer signs off on every word.'),
+    h(N.Card, { index: '02', title: 'Contract Management', footer: more }, 'Every contract in one place, with renewal and expiry dates that never slip past.'),
+    h(N.Card, { index: '03', title: 'Case & Practice Management', footer: more }, 'Hearings, deadlines and client files tracked on one board, with reminders before they matter.')
+  ));
+</script>
+</body>
+</html>

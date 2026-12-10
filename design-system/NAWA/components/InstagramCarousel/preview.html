@@ -1,0 +1,32 @@
+<!-- @dsCard group="Social templates" height=350 subtitle="1080 × 1350 carousel — cover, points, end; progress dots" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>InstagramCarousel — preview</title>
+<style>
+  html,body{margin:0;background:var(--black);color:var(--white);font-family:var(--font-sans);}
+  #root{display:flex;gap:16px;padding:20px;}
+  .scale{position:relative;overflow:hidden;flex:none;}
+  .scale>div{transform-origin:0 0;position:absolute;top:0;left:0;}
+  .cap{font-size:11px;line-height:16px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-muted);margin-top:8px;}
+</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var N = window.NAWA, h = React.createElement;
+  // shows a fixed-size artboard at a reduced scale, with a caption
+  function S(w, ht, s, el, cap) {
+    return h('div', null,
+      h('div', { className: 'scale', style: { width: w * s + 'px', height: ht * s + 'px' } }, h('div', { style: { transform: 'scale(' + s + ')' } }, el)),
+      cap ? h('div', { className: 'cap' }, cap) : null);
+  }
+  var deck = { total: 4 };
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    S(1080, 1350, 0.205, h(N.InstagramCarousel, Object.assign({ kind: 'cover', index: 1, eyebrow: 'Legal practice', title: 'Stop researching the *same memo* twice' }, deck)), '1 · Cover'),
+    S(1080, 1350, 0.205, h(N.InstagramCarousel, Object.assign({ kind: 'point', index: 2, number: 1, title: 'List the repeats', body: 'Write down the ten questions your team researches again and again. That list is the whole brief.' }, deck)), '2 · Point'),
+    S(1080, 1350, 0.205, h(N.InstagramCarousel, Object.assign({ kind: 'point', index: 3, number: 2, lang: 'ar', title: 'خلّي المساعد يجهّز', body: 'المساعد يجهّز مسودة البحث من القانون العراقي، والمحامي يراجع ويقرر.' }, deck)), '3 · Point · AR'),
+    S(1080, 1350, 0.205, h(N.InstagramCarousel, Object.assign({ kind: 'end', index: 4, title: 'Want this in your *firm?*', body: 'We build it in three weeks. Your lawyer still decides.', cta: 'Where your work slips' }, deck)), '4 · End')
+  ));
+
+</script>
+</body>
+</html>

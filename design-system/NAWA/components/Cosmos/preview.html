@@ -1,0 +1,31 @@
+<!-- @dsCard group="Brand" height=440 subtitle="The NAWA universe: Milky Way band, spiral galaxy, ringed planet in the logo hexagon, gold moon, flare stars" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Cosmos — preview</title>
+<style>
+  html,body{margin:0;background:var(--black);color:var(--white);font-family:var(--font-sans);}
+  #root{padding:0;}
+  .scale{position:relative;overflow:hidden;flex:none;}
+  .scale>div{transform-origin:0 0;position:absolute;top:0;left:0;}
+  .cap{font-size:11px;line-height:16px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-muted);margin-top:8px;}
+</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var N = window.NAWA, h = React.createElement;
+  // shows a fixed-size artboard at a reduced scale, with a caption
+  function S(w, ht, s, el, cap) {
+    return h('div', null,
+      h('div', { className: 'scale', style: { width: w * s + 'px', height: ht * s + 'px' } }, h('div', { style: { transform: 'scale(' + s + ')' } }, el)),
+      cap ? h('div', { className: 'cap' }, cap) : null);
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { style: { position: 'relative', height: '440px', background: 'var(--black)' } },
+      h(N.Cosmos, { width: 1000, height: 440, seed: 9, hex: true,
+        planet: { x: 690, y: 230, r: 92, ring: true },
+        planets: [{ x: 905, y: 70, r: 16, tone: 'gold' }, { x: 470, y: 380, r: 9 }],
+        galaxy: { x: 190, y: 150, r: 150, angle: -28, tilt: 0.38 },
+        shootingStar: { x: 420, y: 70, angle: 24 } })));
+</script>
+</body>
+</html>

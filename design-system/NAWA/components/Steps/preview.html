@@ -1,0 +1,22 @@
+<!-- @dsCard group="Content" height=330 subtitle="A path of orbits; the gold core marks where a person decides" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Steps — preview</title>
+<style>
+  html,body{margin:0;background:var(--black);color:var(--white);font-family:var(--font-sans);}
+  #root{display:flex;flex-direction:column;gap:40px;padding:40px;}
+  .cap{font-size:11px;line-height:16px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-muted);margin-top:12px;}
+</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var N = window.NAWA, h = React.createElement;
+  // a captioned cell, so EN and AR variants sit side by side
+  function cell(el, cap, dir) { return h('div', { dir: dir || 'ltr' }, el, cap ? h('div', { className: 'cap' }, cap) : null); }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    cell(h(N.Steps, { legend: true, items: [{ title: 'Intake', text: 'The case file is read and indexed.' }, { title: 'Draft', text: 'The assistant prepares a first draft with sources.' }, { title: 'Review', text: 'Your lawyer checks every line.', decides: true }, { title: 'File', text: 'Deadlines go on the board with reminders.', current: true }] }), 'Steps · EN · legend'),
+    cell(h(N.Steps, { lang: 'ar', layout: 'compact', items: [{ title: 'استلام' }, { title: 'مسودة' }, { title: 'مراجعة المحامي', decides: true }, { title: 'تقديم' }] }), 'Steps · AR · compact', 'rtl')
+  ));
+</script>
+</body>
+</html>

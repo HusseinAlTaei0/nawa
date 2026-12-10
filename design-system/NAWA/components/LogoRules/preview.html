@@ -1,0 +1,42 @@
+<!-- @dsCard group="Brand guide" page height=430 subtitle="Clear space, minimum sizes, the four lockups" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>LogoRules — preview</title>
+<style>
+  html,body{margin:0;background:var(--black);color:var(--white);font-family:var(--font-sans);}
+  #root{display:grid;grid-template-columns:1.1fr 0.8fr 1.4fr;gap:32px;padding:40px;align-items:start;}
+  .scale{position:relative;overflow:hidden;flex:none;}
+  .scale>div{transform-origin:0 0;position:absolute;top:0;left:0;}
+  .cap{font-size:11px;line-height:16px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-muted);margin-top:8px;}
+</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var N = window.NAWA, h = React.createElement;
+  // shows a fixed-size artboard at a reduced scale, with a caption
+  function S(w, ht, s, el, cap) {
+    return h('div', null,
+      h('div', { className: 'scale', style: { width: w * s + 'px', height: ht * s + 'px' } }, h('div', { style: { transform: 'scale(' + s + ')' } }, el)),
+      cap ? h('div', { className: 'cap' }, cap) : null);
+  }
+  var H = 140, pad = H / 2;
+  var clear = h('div', null,
+    h('div', { style: { position: 'relative', display: 'inline-block', padding: pad + 'px', outline: '1px dashed var(--gold-deep)', background: 'repeating-linear-gradient(45deg, transparent 0 8px, rgba(143,113,61,0.12) 8px 9px)' } },
+      h('div', { style: { background: 'var(--black)', lineHeight: 0 } }, h(N.Mark, { size: H })),
+      h('span', { style: { position: 'absolute', top: '8px', left: '50%', transform: 'translateX(-50%)', fontSize: '11px', color: 'var(--gold)', letterSpacing: '.1em' } }, '½ H'),
+      h('span', { style: { position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', fontSize: '11px', color: 'var(--gold)' } }, '½ H')),
+    h('div', { className: 'cap' }, 'Clear space: half the mark height on every side'));
+  var min = h('div', { style: { display: 'flex', flexDirection: 'column', gap: '28px' } },
+    h('div', null, h(N.Mark, { size: 24 }), h('div', { className: 'cap' }, 'Mark min · 24 px / 8 mm')),
+    h('div', null, h(N.Logo, { size: 24 }), h('div', { className: 'cap' }, 'Lockup min · 96 px / 30 mm wide')),
+    h('div', null, h('img', { src: '/_blob/38ef8e8994ab22715329d73642b10630', width: 32, height: 32, style: { imageRendering: 'pixelated' }, onError: function (e) { e.target.style.display = 'none'; } }), h('div', { className: 'cap' }, 'Below 32 px: favicon cut (heavier line)')));
+  var locks = h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '36px 28px', alignItems: 'end' } },
+    h('div', null, h(N.Logo, { size: 56 }), h('div', { className: 'cap' }, 'Horizontal · EN')),
+    h('div', { style: { textAlign: 'right' } }, h(N.Logo, { size: 56, lang: 'ar' }), h('div', { className: 'cap' }, 'Horizontal · AR')),
+    h('div', { style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px' } }, h(N.Mark, { size: 72 }), h('span', { className: 'nw-logo__word', style: { fontSize: '28px' } }, 'NAWA'), h('div', { className: 'cap' }, 'Stacked · EN')),
+    h('div', { style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px' } }, h(N.Mark, { size: 72 }), h('span', { className: 'nw-logo__word nw-logo__word--ar', style: { fontSize: '50px' } }, 'نوى'), h('div', { className: 'cap' }, 'Stacked · AR')));
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null, clear, min, locks));
+
+</script>
+</body>
+</html>

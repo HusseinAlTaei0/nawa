@@ -1,0 +1,44 @@
+<!-- @dsCard group="Presentations" height=660 subtitle="1920 × 1080 — cover, divider, content, numbers, split, quote, closing; EN and AR" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Slide — preview</title>
+<style>
+  html,body{margin:0;background:var(--black);color:var(--white);font-family:var(--font-sans);}
+  #root{padding:20px;}
+  .scale{position:relative;overflow:hidden;flex:none;}
+  .scale>div{transform-origin:0 0;position:absolute;top:0;left:0;}
+  .cap{font-size:11px;line-height:16px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-muted);margin-top:8px;}
+</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var N = window.NAWA, h = React.createElement;
+  // shows a fixed-size artboard at a reduced scale, with a caption
+  function S(w, ht, s, el, cap) {
+    return h('div', null,
+      h('div', { className: 'scale', style: { width: w * s + 'px', height: ht * s + 'px' } }, h('div', { style: { transform: 'scale(' + s + ')' } }, el)),
+      cap ? h('div', { className: 'cap' }, cap) : null);
+  }
+  var s = 0.155, row = function (kids) { return h.apply(null, ['div', { style: { display: 'flex', gap: '20px', flexWrap: 'wrap' } }].concat(kids)); };
+  function sl(p, cap) { return S(1920, 1080, s, h(N.Slide, p), cap); }
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { style: { display: 'flex', flexDirection: 'column', gap: '20px' } },
+    row([
+      sl({ key: 1, layout: 'cover', eyebrow: 'Proposal · November 2026', title: 'A firm where no deadline *slips*', body: 'Hearings, contracts and research, kept in order.', meta: ['Prepared for Client Name', 'NAWA Legal Tech'] }, '1 · Cover'),
+      sl({ key: 2, layout: 'divider', number: '02', title: 'The problem', body: 'Where the time goes today.', page: '02 / 12' }, '2 · Section divider'),
+      sl({ key: 3, layout: 'content', eyebrow: 'Approach', title: 'Three systems, one *outcome*', body: 'Each part ships on its own and pays for itself.', items: [{ title: 'Case & deadlines', text: 'Every hearing on one board, with reminders.' }, { title: 'Contract register', text: 'Renewals flagged before they lapse.' }, { title: 'AI Legal Assistant', text: 'Drafts and research in Arabic; your lawyer decides.' }], page: '04 / 12' }, '3 · Content')
+    ]),
+    row([
+      sl({ key: 4, layout: 'numbers', eyebrow: 'Results', title: 'What changes in the first *month*', stats: [{ value: '3h', label: 'saved on research every day' }, { value: '50%', label: 'upfront, the rest on delivery' }, { value: '3 wks', label: 'from signature to launch' }], page: '07 / 12' }, '4 · Numbers'),
+      sl({ key: 5, layout: 'split', eyebrow: 'Honest limits', title: 'Where it falls *short*', body: 'The assistant drafts and searches. It does not advise, plead or decide. Your lawyer does.', page: '09 / 12' }, '5 · Split'),
+      sl({ key: 6, layout: 'quote', eyebrow: 'Our promise', quote: 'Technology for lawyers that actually works. Advice, pleadings and decisions stay with your licensed lawyers.', author: 'NAWA brand promise', page: '11 / 12' }, '6 · Quote')
+    ]),
+    row([
+      sl({ key: 7, layout: 'closing', title: "Let's build it.", meta: ['nawa-iq.com', 'info@nawa-iq.com', 'Baghdad, Iraq'] }, '7 · Closing'),
+      sl({ key: 8, layout: 'cover', lang: 'ar', eyebrow: 'عرض مشروع · تشرين الثاني 2026', title: 'مكتب *ما يضيع* بيه موعد', body: 'الجلسات والعقود والبحث، كلها بمكانها.', meta: ['مُعد لـ: اسم العميل', 'نوى'] }, 'Cover · AR'),
+      sl({ key: 9, layout: 'content', lang: 'ar', eyebrow: 'المنهجية', title: 'ثلاثة أنظمة، *نتيجة واحدة*', items: [{ title: 'القضايا والمواعيد', text: 'كل جلسة على لوحة وحدة، مع تذكير.' }, { title: 'سجل العقود', text: 'تنبيه قبل ما يفوت التجديد.' }, { title: 'مساعد قانوني ذكي', text: 'مسودات وبحث بالعربي، والمحامي يقرر.' }], page: '04 / 12' }, 'Content · AR')
+    ])
+  ));
+
+</script>
+</body>
+</html>

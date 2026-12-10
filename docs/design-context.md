@@ -45,12 +45,17 @@ Every component brought from React Bits or a similar library goes through these 
 4. **Respect the budgets.** House easing, pause off-screen and on hidden tabs, static frame when motion is off, DPR ≤ 1.5 (1.25 on phones), decorative layers `aria-hidden`, LCP stays text. In Arabic mirror the layout, never the lighting, rotation or the scene itself.
 5. **Verify and record.** `npm run check`, `npm run build`, screenshots on desktop (EN) and mobile (AR), then update the list and table above.
 
+## Design system
+- The brand's design system (tokens, components, social and stationery templates, voice) lives in `design-system/NAWA/` (v1.1, Legal Tech). It is the Claude Design bundle: `tokens.json` → `tokens.css`, `components/bundle.js` (`window.NAWA`), a `preview.html` and `README.md` per component, `README.md` (principles) and `Voice.md`.
+- The site (`src/styles/global.css`) and the design system share the same values. When a value changes, change both and note it in the design system's changelog.
+- The brand-book PDF is not committed (6 MB); keep it in the Claude Design project and the zip.
+
 ## Visual identity
 - Space: stars, planets, orbits, galaxies, shooting stars. Rendered quietly, never as sci-fi cliche.
 - Logo: a rounded hexagon outline around a solid disc ("a planet held in its orbit"). Never stretched, rotated, recoloured or mirrored.
 - Palette (no other hues, no blue, no purple; the one exception is the planet photos inside service cards, which keep their natural colours):
   - ground `#0A0A0A`, surfaces `#111111` / `#1A1A1A` / `#242424`, hairline `#2A2A2A` (decorative only), control borders `#666666` or lighter
-  - text `#FFFFFF` (headings), `#EDEDED` (body), `#888888` (muted)
+  - text `#FFFFFF` (headings), `#D6D6D6` (body, `--color-ink-soft`), `#8F8F8F` (muted, `--color-ink-muted`)
   - gold `#C5A463`, gold-deep `#8F713D`, gold-bright `#DDC288` (hover and focus ring)
   - gold covers at most 3-5% of any viewport: primary CTA, active state, orbit highlight, key numbers, focus ring
   - gold in WebGL units: `[0.773, 0.643, 0.388]`

@@ -1,0 +1,30 @@
+<!-- @dsCard group="Stationery" height=600 subtitle="A4 letter — dark (digital PDF), light paper (office printing), Arabic" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Letterhead — preview</title>
+<style>
+  html,body{margin:0;background:var(--black);color:var(--white);font-family:var(--font-sans);}
+  #root{display:flex;gap:24px;padding:24px;}
+  .scale{position:relative;overflow:hidden;flex:none;}
+  .scale>div{transform-origin:0 0;position:absolute;top:0;left:0;}
+  .cap{font-size:11px;line-height:16px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-muted);margin-top:8px;}
+</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var N = window.NAWA, h = React.createElement;
+  // shows a fixed-size artboard at a reduced scale, with a caption
+  function S(w, ht, s, el, cap) {
+    return h('div', null,
+      h('div', { className: 'scale', style: { width: w * s + 'px', height: ht * s + 'px' } }, h('div', { style: { transform: 'scale(' + s + ')' } }, el)),
+      cap ? h('div', { className: 'cap' }, cap) : null);
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    S(794, 1123, 0.4, h(N.Letterhead, { docRef: 'NAWA-L-0012', to: ['Mr. Client Name', 'Company Name', 'Baghdad, Iraq'], date: '13 November 2026', subject: 'Proposal for a case and deadline system', body: ['Thank you for meeting with us last week. Based on what we discussed, your hearing dates live in one notebook and contract renewals are tracked by memory.', 'We propose one board for cases, hearings and contract dates, with reminders before each one matters. Every legal decision stays with your lawyers. We can deliver it in three weeks, with a working preview at the end of week one.', 'The full scope, timeline and price are in the attached proposal. We would be glad to walk you through it.'], signName: 'Hussien Al-Taei', signRole: 'CEO · NAWA AI Agency' }), 'Dark · EN'),
+    S(794, 1123, 0.4, h(N.Letterhead, Object.assign({ paper: 'light' }, { docRef: 'NAWA-L-0012', to: ['Mr. Client Name', 'Company Name', 'Baghdad, Iraq'], date: '13 November 2026', subject: 'Proposal for a case and deadline system', body: ['Thank you for meeting with us last week. Based on what we discussed, your hearing dates live in one notebook and contract renewals are tracked by memory.', 'We propose one board for cases, hearings and contract dates, with reminders before each one matters. Every legal decision stays with your lawyers. We can deliver it in three weeks, with a working preview at the end of week one.', 'The full scope, timeline and price are in the attached proposal. We would be glad to walk you through it.'], signName: 'Hussien Al-Taei', signRole: 'CEO · NAWA AI Agency' })), 'Light paper · EN'),
+    S(794, 1123, 0.4, h(N.Letterhead, { lang: 'ar', docRef: 'NAWA-L-0012', to: ['السيد اسم العميل', 'اسم الشركة', 'بغداد، العراق'], date: '13 تشرين الثاني 2026', subject: 'عرض لنظام القضايا والمواعيد', body: ['شكراً على لقائكم الأسبوع الماضي. حسب ما ناقشناه، مواعيد الجلسات مكتوبة بدفتر واحد، وتجديد العقود يعتمد على الذاكرة.', 'نقترح نظاماً يدير الحجوزات والتذكيرات والأسئلة المتكررة بنفسه، ولا يحوّل لموظف إلا المحادثات التي تحتاجه فعلاً. نسلّمه خلال ثلاثة أسابيع، مع نسخة تجريبية تعمل نهاية الأسبوع الأول.'], signName: 'حسين الطائي', signRole: 'المدير التنفيذي · نوى' }), 'Dark · AR')
+  ));
+
+</script>
+</body>
+</html>

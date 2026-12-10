@@ -1,0 +1,22 @@
+<!-- @dsCard group="Content" height=300 subtitle="Context · Challenge · Solution, as labelled notes" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>CaseBrief — preview</title>
+<style>
+  html,body{margin:0;background:var(--black);color:var(--white);font-family:var(--font-sans);}
+  #root{display:flex;flex-direction:column;gap:40px;padding:40px;}
+  .cap{font-size:11px;line-height:16px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-muted);margin-top:12px;}
+</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var N = window.NAWA, h = React.createElement;
+  // a captioned cell, so EN and AR variants sit side by side
+  function cell(el, cap, dir) { return h('div', { dir: dir || 'ltr' }, el, cap ? h('div', { className: 'cap' }, cap) : null); }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    cell(h(N.CaseBrief, { layout: 'columns', items: [{ label: 'Context', text: 'A Baghdad law firm with 40 active cases and hearing dates kept in one notebook.' }, { label: 'Challenge', text: 'Two hearings missed in a year; renewals tracked by memory.' }, { label: 'Solution', text: 'One board for cases and contract dates, with reminders three days before each.' }] }), 'Columns · EN'),
+    cell(h(N.CaseBrief, { lang: 'ar', items: [{ label: 'السياق', text: 'مكتب محاماة ببغداد، 40 قضية فعالة، ومواعيد الجلسات بدفتر واحد.' }, { label: 'الحل', text: 'لوحة وحدة للقضايا والعقود، مع تذكير قبل كل موعد بثلاث أيام.' }] }), 'Stack · AR', 'rtl')
+  ));
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!-- @dsCard group="Content" height=200 subtitle="Pill tags for type, audience and status" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Tag — preview</title>
+<style>
+  html,body{margin:0;background:var(--black);color:var(--white);font-family:var(--font-sans);}
+  #root{display:flex;flex-direction:column;gap:40px;padding:40px;}
+  .cap{font-size:11px;line-height:16px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-muted);margin-top:12px;}
+</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var N = window.NAWA, h = React.createElement;
+  // a captioned cell, so EN and AR variants sit side by side
+  function cell(el, cap, dir) { return h('div', { dir: dir || 'ltr' }, el, cap ? h('div', { className: 'cap' }, cap) : null); }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    cell(h(N.Tags, { items: ['AI Agents', 'Built for NAWA', 'Live'] }), 'Tags · accent first'),
+    cell(h(N.Tags, { items: ['Contract management', { label: 'Draft', tone: 'draft' }] }), 'Draft status'),
+    cell(h(N.Tags, { lang: 'ar', items: ['مساعد قانوني', 'لمكاتب المحاماة', 'يعمل الآن'] }), 'Tags · AR', 'rtl')
+  ));
+</script>
+</body>
+</html>
