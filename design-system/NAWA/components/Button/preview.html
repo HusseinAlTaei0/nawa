@@ -1,0 +1,39 @@
+<!-- @dsCard group="Actions" height=420 subtitle="Orbit: gold core in a ring (primary), white core (secondary), text link (ghost), disabled, sizes, Arabic — hover to see the moon orbit" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Button — preview</title>
+<style>
+  html,body{margin:0;background:var(--black);color:var(--white);font-family:var(--font-sans);}
+  #root{display:flex;flex-direction:column;gap:36px;padding:40px;}
+  .row{display:flex;gap:48px;align-items:center;flex-wrap:wrap;}
+  .scale{position:relative;overflow:hidden;flex:none;}
+  .scale>div{transform-origin:0 0;position:absolute;top:0;left:0;}
+  .cap{font-size:11px;line-height:16px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-muted);margin-top:8px;}
+</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var N = window.NAWA, h = React.createElement;
+  // shows a fixed-size artboard at a reduced scale, with a caption
+  function S(w, ht, s, el, cap) {
+    return h('div', null,
+      h('div', { className: 'scale', style: { width: w * s + 'px', height: ht * s + 'px' } }, h('div', { style: { transform: 'scale(' + s + ')' } }, el)),
+      cap ? h('div', { className: 'cap' }, cap) : null);
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    h('div', { className: 'row' },
+      h(N.Button, { variant: 'primary' }, 'Discover where your legal work slips'),
+      h(N.Button, { variant: 'secondary' }, 'See our services'),
+      h(N.Button, { variant: 'ghost' }, 'Read the case'),
+      h(N.Button, { variant: 'primary', disabled: true }, 'Fully booked')),
+    h('div', { className: 'row' },
+      h(N.Button, { variant: 'primary', size: 'lg' }, 'Talk on WhatsApp'),
+      h(N.Button, { variant: 'secondary', size: 'sm' }, 'Discover where your legal work slips')),
+    h('div', { className: 'row', dir: 'rtl' },
+      h(N.Button, { variant: 'primary', lang: 'ar' }, 'اكتشف وين يضيع شغلك القانوني'),
+      h(N.Button, { variant: 'secondary', lang: 'ar' }, 'شوف خدماتنا'),
+      h(N.Button, { variant: 'ghost', lang: 'ar' }, 'اقرأ المزيد'))
+  ));
+</script>
+</body>
+</html>

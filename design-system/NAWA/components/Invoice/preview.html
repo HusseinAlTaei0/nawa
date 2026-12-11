@@ -1,0 +1,29 @@
+<!-- @dsCard group="Stationery" height=600 subtitle="A4 invoice — totals in gold, deposit line, terms from the BOS" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Invoice — preview</title>
+<style>
+  html,body{margin:0;background:var(--black);color:var(--white);font-family:var(--font-sans);}
+  #root{display:flex;gap:24px;padding:24px;}
+  .scale{position:relative;overflow:hidden;flex:none;}
+  .scale>div{transform-origin:0 0;position:absolute;top:0;left:0;}
+  .cap{font-size:11px;line-height:16px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-muted);margin-top:8px;}
+</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var N = window.NAWA, h = React.createElement;
+  // shows a fixed-size artboard at a reduced scale, with a caption
+  function S(w, ht, s, el, cap) {
+    return h('div', null,
+      h('div', { className: 'scale', style: { width: w * s + 'px', height: ht * s + 'px' } }, h('div', { style: { transform: 'scale(' + s + ')' } }, el)),
+      cap ? h('div', { className: 'cap' }, cap) : null);
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    S(794, 1123, 0.46, h(N.Invoice, { number: 'INV-2026-014', date: '13 Nov 2026', due: '27 Nov 2026', client: ['Client Name', 'Company Name', 'Baghdad, Iraq'], items: [{ desc: 'Case & deadline system', note: 'Hearings board, reminders, client files', qty: 1, price: 1200 }, { desc: 'Contract register', note: 'Renewals, expiries, clause search', qty: 1, price: 600 }, { desc: 'Training session', qty: 2, price: 50 }], paid: 950, terms: ['50% upfront before work starts, 50% on delivery and sign-off.', 'Payment by bank transfer or cash in USD or IQD at the day\'s rate.'] }), 'Dark · EN'),
+    S(794, 1123, 0.46, h(N.Invoice, { paper: 'light', lang: 'ar', number: 'INV-2026-014', date: '13 تشرين الثاني 2026', due: '27 تشرين الثاني 2026', client: ['اسم العميل', 'اسم الشركة', 'بغداد، العراق'], items: [{ desc: 'نظام القضايا والمواعيد', note: 'لوحة الجلسات، تذكيرات، ملفات الموكلين', qty: 1, price: 1200 }, { desc: 'لوحة تحكم إدارية', qty: 1, price: 600 }, { desc: 'جلسة تدريب', qty: 2, price: 50 }], paid: 950, terms: ['50% مقدماً قبل البدء، و50% عند التسليم والموافقة.'] }), 'Light paper · AR')
+  ));
+
+</script>
+</body>
+</html>

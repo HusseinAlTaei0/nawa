@@ -1,0 +1,39 @@
+<!-- @dsCard group="Social templates" height=840 subtitle="Square 1080 and portrait 1080 × 1350 — statement, stat, quote, tips, case study, service; EN and AR" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>InstagramPost — preview</title>
+<style>
+  html,body{margin:0;background:var(--black);color:var(--white);font-family:var(--font-sans);}
+  #root{display:flex;flex-direction:column;gap:20px;padding:20px;}
+  .scale{position:relative;overflow:hidden;flex:none;}
+  .scale>div{transform-origin:0 0;position:absolute;top:0;left:0;}
+  .cap{font-size:11px;line-height:16px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-muted);margin-top:8px;}
+</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var N = window.NAWA, h = React.createElement;
+  // shows a fixed-size artboard at a reduced scale, with a caption
+  function S(w, ht, s, el, cap) {
+    return h('div', null,
+      h('div', { className: 'scale', style: { width: w * s + 'px', height: ht * s + 'px' } }, h('div', { style: { transform: 'scale(' + s + ')' } }, el)),
+      cap ? h('div', { className: 'cap' }, cap) : null);
+  }
+  var row = function (k) { return h.apply(null, ['div', { style: { display: 'flex', gap: '20px', alignItems: 'flex-end' } }].concat(k)); };
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    row([
+      S(1080, 1080, 0.29, h(N.InstagramPost, { key: 1, eyebrow: 'Legal tech · Baghdad', headline: 'We build legal intelligence that *works.*', sub: 'Technology for lawyers. Advice stays with your lawyer.', page: '01 / 05' }), 'Statement'),
+      S(1080, 1080, 0.29, h(N.InstagramPost, { key: 2, lang: 'ar', eyebrow: 'تقنية قانونية · بغداد', headline: 'نبني ذكاء قانوني *يشتغل*', sub: 'تقنية للمحامين. الاستشارة تبقى عند محاميك.' }), 'Statement · AR'),
+      S(1080, 1080, 0.29, h(N.InstagramPost, { key: 3, variant: 'quote', eyebrow: 'How we work', headline: "We can't build this in a week. We need three. Better to be honest from the start.", author: 'NAWA · Voice' }), 'Quote')
+    ]),
+    row([
+      S(1080, 1350, 0.232, h(N.InstagramPost, { key: 4, format: 'portrait', variant: 'tips', eyebrow: 'Practice', headline: '5 places legal work *slips*', items: ['Hearing dates kept in one notebook', 'Contract renewals nobody tracks', 'The same memo researched twice', 'Client files spread over WhatsApp', 'Fees chased by memory'], page: '01 / 06' }), 'Tips · 4:5'),
+      S(1080, 1350, 0.232, h(N.InstagramPost, { key: 5, format: 'portrait', variant: 'case', eyebrow: 'Case study', headline: 'A firm that never misses a hearing', sub: 'Deadline tracking and reminders for a law firm in Baghdad.', stats: [{ value: '0', label: 'missed hearings' }, { value: '3 wks', label: 'to launch' }] }), 'Case study · 4:5'),
+      S(1080, 1350, 0.232, h(N.InstagramPost, { key: 6, format: 'portrait', variant: 'service', lang: 'ar', eyebrow: 'خدمة', headline: '*إدارة العقود*', items: ['كل العقود بمكان واحد', 'تنبيه قبل التجديد والانتهاء', 'بحث سريع بالبنود'], cta: 'وين يضيع شغلك؟' }), 'Service · AR · 4:5'),
+      S(1080, 1080, 0.232, h(N.InstagramPost, { key: 7, variant: 'stat', eyebrow: 'Research', value: '20h', headline: 'back every week, from memos your team researches from scratch.', page: '03 / 05' }), 'Stat')
+    ])
+  ));
+
+</script>
+</body>
+</html>

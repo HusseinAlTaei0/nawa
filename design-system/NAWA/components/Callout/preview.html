@@ -1,0 +1,22 @@
+<!-- @dsCard group="Content" height=300 subtitle="Honest limits and the professional line" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Callout — preview</title>
+<style>
+  html,body{margin:0;background:var(--black);color:var(--white);font-family:var(--font-sans);}
+  #root{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:40px;}
+  .cap{font-size:11px;line-height:16px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-muted);margin-top:12px;}
+</style></head>
+<body>
+<div id="root"></div>
+<script>
+  var N = window.NAWA, h = React.createElement;
+  // a captioned cell, so EN and AR variants sit side by side
+  function cell(el, cap, dir) { return h('div', { dir: dir || 'ltr' }, el, cap ? h('div', { className: 'cap' }, cap) : null); }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    cell(h(N.Callout, { items: ['It does not give legal advice.', 'It does not plead or sign on your behalf.', 'It can miss a ruling published this week; your lawyer checks.'] }), 'Limit · EN'),
+    cell(h(N.Callout, { variant: 'legal', lang: 'ar' }), 'Professional line · AR', 'rtl')
+  ));
+</script>
+</body>
+</html>

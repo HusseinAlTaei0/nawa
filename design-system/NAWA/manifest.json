@@ -1,0 +1,766 @@
+{
+  "manifestVersion": 3,
+  "name": "NAWA",
+  "namespace": "NAWA",
+  "files": [
+    "Logo.md",
+    "Voice.md",
+    "assets/Brand book/README.md",
+    "assets/NAWA BOS/NAWA_BOS_v1.1.html",
+    "assets/NAWA BOS/README.md",
+    "assets/NAWA Logo/README.md",
+    "assets/Patterns/README.md",
+    "assets/Space backgrounds/README.md",
+    "components/BrowserFrame/README.md",
+    "components/BusinessCard/README.md",
+    "components/Button/README.md",
+    "components/Callout/README.md",
+    "components/Card/README.md",
+    "components/CaseBrief/README.md",
+    "components/ColorSystem/README.md",
+    "components/Contents/README.md",
+    "components/Cosmos/README.md",
+    "components/EmailSignature/README.md",
+    "components/Envelope/README.md",
+    "components/FacebookCover/README.md",
+    "components/Folder/README.md",
+    "components/Hero/README.md",
+    "components/HighlightCover/README.md",
+    "components/InstagramCarousel/README.md",
+    "components/InstagramPost/README.md",
+    "components/InstagramStory/README.md",
+    "components/Invoice/README.md",
+    "components/Letterhead/README.md",
+    "components/LinkedInBanner/README.md",
+    "components/Logo/README.md",
+    "components/LogoMisuse/README.md",
+    "components/LogoRules/README.md",
+    "components/Navbar/README.md",
+    "components/NumberedList/README.md",
+    "components/Pattern/README.md",
+    "components/PersonCard/README.md",
+    "components/ProposalCover/README.md",
+    "components/SectionHeader/README.md",
+    "components/Slide/README.md",
+    "components/Stat/README.md",
+    "components/Steps/README.md",
+    "components/Tag/README.md",
+    "components/TextField/README.md",
+    "components/bundle.css",
+    "components/bundle.js",
+    "components/index.d.ts",
+    "fonts/IBMPlexSansArabic-Medium.woff2",
+    "fonts/IBMPlexSansArabic-Regular.woff2",
+    "fonts/Montserrat-Variable.woff2",
+    "fonts/NajwaArabic-Regular.woff2",
+    "fonts/PlayfairDisplay-Variable-Italic.woff2",
+    "fonts/PlayfairDisplay-Variable.woff2",
+    "tokens.css"
+  ],
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18",
+      "global": "React"
+    },
+    {
+      "name": "react-dom",
+      "version": "18",
+      "global": "ReactDOM"
+    }
+  ],
+  "components": [
+    {
+      "name": "Logo",
+      "group": "Brand",
+      "summary": "The NAWA mark (rounded hexagon around a disc) with the optional NAWA wordmark, drawn inline so it takes token colours."
+    },
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "The Orbit button: a gold core inside an orbit ring with the label beside it, no box."
+    },
+    {
+      "name": "SectionHeader",
+      "group": "Content",
+      "summary": "Opens a page section: eyebrow with a short gold rule, a Playfair headline, and an optional lead paragraph."
+    },
+    {
+      "name": "Card",
+      "group": "Content",
+      "summary": "Sharp, flat panel for a service, case study or feature: surface-1 fill, line hairline, gold-deep edge on hover."
+    },
+    {
+      "name": "Stat",
+      "group": "Content",
+      "summary": "A key figure in gold Playfair with a label. Variant line (hairline) or proof (large figure, short gold rule, title and source note)."
+    },
+    {
+      "name": "TextField",
+      "group": "Forms",
+      "summary": "Labelled text input or textarea on surface-2, with help text and an error state that always states the word \"Error\"."
+    },
+    {
+      "name": "Navbar",
+      "group": "Navigation",
+      "summary": "The site header: logo left, uppercase tracked links in the middle, one outline CTA right, on black with a line hairline under it."
+    },
+    {
+      "name": "Hero",
+      "group": "Navigation",
+      "summary": "The full-bleed opening of a page: a display-xl headline with one gold italic phrase, a lead, up to two actions and a scroll cue, set in a full NAWA universe (M…"
+    },
+    {
+      "name": "Cosmos",
+      "group": "Brand",
+      "summary": "The NAWA universe: Milky Way band, field and flare stars, spiral galaxies, a ringed planet inside the logo hexagon with three orbits and a gold moon, small pla…"
+    },
+    {
+      "name": "Pattern",
+      "group": "Brand",
+      "summary": "The brand's quieter graphic layers, for places where the full universe would be too much: behind dense text, on inner document pages, slide backgrounds, sectio…"
+    },
+    {
+      "name": "InstagramPost",
+      "group": "Social templates",
+      "summary": "A feed post in square (1080 × 1080) or portrait (1080 × 1350, the better-performing feed size) format: logo and eyebrow on top, a sky or pattern behind, conten…"
+    },
+    {
+      "name": "InstagramCarousel",
+      "group": "Social templates",
+      "summary": "One slide of a 1080 × 1350 Instagram carousel, with progress dots at the top."
+    },
+    {
+      "name": "InstagramStory",
+      "group": "Social templates",
+      "summary": "A 1080 × 1920 story or reel cover; content stays out of the top 250px and bottom 340px where the app draws its UI."
+    },
+    {
+      "name": "HighlightCover",
+      "group": "Social templates",
+      "summary": "Instagram story-highlight covers: a line icon inside a gold-deep orbit with one gold moon, on stars."
+    },
+    {
+      "name": "LinkedInBanner",
+      "group": "Social templates",
+      "summary": "A 1584 × 396 cover for LinkedIn profiles and the company page."
+    },
+    {
+      "name": "FacebookCover",
+      "group": "Social templates",
+      "summary": "The Facebook page cover at 1640 × 624."
+    },
+    {
+      "name": "BusinessCard",
+      "group": "Business print",
+      "summary": "An 85 × 55 mm card, drawn at 12px/mm (1020 × 660)."
+    },
+    {
+      "name": "ProposalCover",
+      "group": "Business print",
+      "summary": "The A4 cover page of a NAWA project proposal (794 × 1123 at 96dpi)."
+    },
+    {
+      "name": "Slide",
+      "group": "Presentations",
+      "summary": "The NAWA presentation template: one 1920 × 1080 slide per component, seven layouts."
+    },
+    {
+      "name": "Letterhead",
+      "group": "Stationery",
+      "summary": "The A4 letter."
+    },
+    {
+      "name": "Invoice",
+      "group": "Stationery",
+      "summary": "The A4 invoice: items table, subtotal, deposit already paid and the amount due in gold, with NAWA's payment terms."
+    },
+    {
+      "name": "Envelope",
+      "group": "Stationery",
+      "summary": "DL envelope (220 × 110 mm, drawn at 4px/mm)."
+    },
+    {
+      "name": "Folder",
+      "group": "Stationery",
+      "summary": "A4 presentation folder, outside spread: the back panel (hexagon grid with the one gold cell, logo and contact details) and the front panel (the full universe w…"
+    },
+    {
+      "name": "EmailSignature",
+      "group": "Business print",
+      "summary": "An email signature built from a table with inline styles and web-safe fonts (Georgia, Arial), so it survives Gmail and Outlook."
+    },
+    {
+      "name": "Tag",
+      "group": "Content",
+      "summary": "Small uppercase pill labels for what a piece of work is, who it is for and its status. The first tag in a row is gold; the rest are grey."
+    },
+    {
+      "name": "NumberedList",
+      "group": "Content",
+      "summary": "Two-digit gold index, a bold lead and a sentence, on hairlines. For rules, positions, guardrails and principles."
+    },
+    {
+      "name": "Steps",
+      "group": "Content",
+      "summary": "A process drawn as numbered orbits on one hairline. A gold core marks the steps where a person, not the system, makes the decision."
+    },
+    {
+      "name": "BrowserFrame",
+      "group": "Content",
+      "summary": "A screen of delivered work in a quiet window frame: three grey dots, a URL, and a caption. Desktop or phone."
+    },
+    {
+      "name": "CaseBrief",
+      "group": "Content",
+      "summary": "Labelled case notes for case studies: Context, Challenge, Solution (or What happened, What changed). Gold labels, body text in ink-soft."
+    },
+    {
+      "name": "PersonCard",
+      "group": "Content",
+      "summary": "A person behind the work: hexagon avatar with initials on a gold disc (or a photo), role, name, a short bio and an optional source note."
+    },
+    {
+      "name": "Contents",
+      "group": "Content",
+      "summary": "Table of contents for decks, portfolios and long documents: a gold two-digit index, a Playfair title and the page number on a hairline."
+    },
+    {
+      "name": "Callout",
+      "group": "Content",
+      "summary": "Two callouts the legal brand depends on. 'limit' states what a system does not do, with a gold edge. 'legal' carries the professional line, in grey."
+    },
+    {
+      "name": "ColorSystem",
+      "group": "Brand guide",
+      "summary": "Colour proportions (black 70%, white 18%, gray 8%, gold under 5%) and print values.",
+      "page": true
+    },
+    {
+      "name": "LogoMisuse",
+      "group": "Brand guide",
+      "summary": "Never stretch, rotate, recolour, fill or invert, add glows or shadows, or place the mark on a busy background without a dark scrim.",
+      "page": true
+    },
+    {
+      "name": "LogoRules",
+      "group": "Brand guide",
+      "summary": "Clear space, minimum sizes and the four lockups at a glance.",
+      "page": true
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "NAWA Logo",
+      "order": [
+        "nawa-mark-white.svg",
+        "nawa-mark-gold.svg",
+        "nawa-mark-black.svg",
+        "nawa-avatar.svg",
+        "lockups/nawa-lockup-horizontal-ar-black.svg",
+        "lockups/nawa-lockup-horizontal-ar-gold.svg",
+        "lockups/nawa-lockup-horizontal-ar-white.svg",
+        "lockups/nawa-lockup-horizontal-en-black.svg",
+        "lockups/nawa-lockup-horizontal-en-gold.svg",
+        "lockups/nawa-lockup-horizontal-en-white.svg",
+        "lockups/nawa-lockup-stacked-ar-black.svg",
+        "lockups/nawa-lockup-stacked-ar-white.svg",
+        "lockups/nawa-lockup-stacked-en-black.svg",
+        "lockups/nawa-lockup-stacked-en-white.svg",
+        "icons/apple-touch-icon-180.png",
+        "icons/favicon-16.png",
+        "icons/favicon-32.png",
+        "icons/favicon-48.png",
+        "icons/icon-192.png",
+        "icons/icon-512.png",
+        "icons/icon-maskable-512.png",
+        "icons/nawa-app-icon-maskable.svg",
+        "icons/nawa-app-icon.svg",
+        "icons/nawa-favicon.svg",
+        "nawa-mark-source.png",
+        "WhatsApp Image 2026-05-08 at 11.29.48 PM.jpeg"
+      ],
+      "files": [
+        {
+          "path": "assets/NAWA Logo/nawa-mark-white.svg",
+          "id": "32d261c419fc6d05d76509c2028627c8"
+        },
+        {
+          "path": "assets/NAWA Logo/nawa-mark-gold.svg",
+          "id": "7dd89dba735f1dd9ea80b94aca02224a"
+        },
+        {
+          "path": "assets/NAWA Logo/nawa-mark-black.svg",
+          "id": "75cafdf366c07910f7985e3a545a82be"
+        },
+        {
+          "path": "assets/NAWA Logo/nawa-avatar.svg",
+          "id": "8c953e678dd214de007d52b53f4b058f"
+        },
+        {
+          "path": "assets/NAWA Logo/lockups/nawa-lockup-horizontal-ar-black.svg",
+          "id": "05ade00dde7ac81c7df7fa9a8ab79b46"
+        },
+        {
+          "path": "assets/NAWA Logo/lockups/nawa-lockup-horizontal-ar-gold.svg",
+          "id": "c1e775a1f5eab1df1797378fa0d07a83"
+        },
+        {
+          "path": "assets/NAWA Logo/lockups/nawa-lockup-horizontal-ar-white.svg",
+          "id": "021f55c35b5bd4864a6212274b67a254"
+        },
+        {
+          "path": "assets/NAWA Logo/lockups/nawa-lockup-horizontal-en-black.svg",
+          "id": "ab066ac07a7c91428ff6c6a9152fe1f5"
+        },
+        {
+          "path": "assets/NAWA Logo/lockups/nawa-lockup-horizontal-en-gold.svg",
+          "id": "ca7dde168d614c051a7564563cb81faf"
+        },
+        {
+          "path": "assets/NAWA Logo/lockups/nawa-lockup-horizontal-en-white.svg",
+          "id": "5bb055a0548044fdca9462c85b70154a"
+        },
+        {
+          "path": "assets/NAWA Logo/lockups/nawa-lockup-stacked-ar-black.svg",
+          "id": "e8b25dba9a1865e8bceaed709e294faf"
+        },
+        {
+          "path": "assets/NAWA Logo/lockups/nawa-lockup-stacked-ar-white.svg",
+          "id": "c65ab7805347ac0c6d9ff36dd39a2f46"
+        },
+        {
+          "path": "assets/NAWA Logo/lockups/nawa-lockup-stacked-en-black.svg",
+          "id": "f8c3a6b0515e831cf2e2177849115f99"
+        },
+        {
+          "path": "assets/NAWA Logo/lockups/nawa-lockup-stacked-en-white.svg",
+          "id": "739f92f1b5e476c2cdeb61c0202646c4"
+        },
+        {
+          "path": "assets/NAWA Logo/icons/apple-touch-icon-180.png",
+          "id": "925046a824798a11e4371d5626c815a5"
+        },
+        {
+          "path": "assets/NAWA Logo/icons/favicon-16.png",
+          "id": "29955bafe3320cc3165dd218bd72d571"
+        },
+        {
+          "path": "assets/NAWA Logo/icons/favicon-32.png",
+          "id": "38ef8e8994ab22715329d73642b10630"
+        },
+        {
+          "path": "assets/NAWA Logo/icons/favicon-48.png",
+          "id": "46bc6261876dc2cf800d08e8f5117538"
+        },
+        {
+          "path": "assets/NAWA Logo/icons/icon-192.png",
+          "id": "b87a1d900a6cc9458fe3e3e7a3562120"
+        },
+        {
+          "path": "assets/NAWA Logo/icons/icon-512.png",
+          "id": "a94f4d6466ef11926339a13d46bffcc8"
+        },
+        {
+          "path": "assets/NAWA Logo/icons/icon-maskable-512.png",
+          "id": "300d1038786d0afef73ad410eb116a1f"
+        },
+        {
+          "path": "assets/NAWA Logo/icons/nawa-app-icon-maskable.svg",
+          "id": "4115695de3258a6d21df7397a701f049"
+        },
+        {
+          "path": "assets/NAWA Logo/icons/nawa-app-icon.svg",
+          "id": "85bf34ba8b37f6d42c0a62fc431caf16"
+        },
+        {
+          "path": "assets/NAWA Logo/icons/nawa-favicon.svg",
+          "id": "fca3b02f71c3095cebaae4515c872418"
+        },
+        {
+          "path": "assets/NAWA Logo/nawa-mark-source.png",
+          "id": "7e1071cc5f0b2f5984f80da09bb230f2"
+        },
+        {
+          "path": "assets/NAWA Logo/WhatsApp Image 2026-05-08 at 11.29.48 PM.jpeg",
+          "id": "759664ea670b6e0d16804574062a3853"
+        }
+      ]
+    },
+    {
+      "name": "Brand book",
+      "order": [
+        "NAWA-Brand-Guidelines.pdf"
+      ],
+      "files": [
+        {
+          "path": "assets/Brand book/NAWA-Brand-Guidelines.pdf",
+          "id": "a2806cf9f859f7d5784c19a5540286c3"
+        }
+      ]
+    },
+    {
+      "name": "Space backgrounds",
+      "tile": "l",
+      "order": [
+        "nawa-space-post-1080.png",
+        "nawa-space-post-1080.svg",
+        "nawa-space-story-1080x1920.png",
+        "nawa-space-story-1080x1920.svg",
+        "nawa-space-wide-1920x1080.png",
+        "nawa-space-wide-1920x1080.svg",
+        "nawa-space-linkedin-1584x396.png",
+        "nawa-space-linkedin-1584x396.svg",
+        "nawa-space-stars-1920x1080.png",
+        "nawa-space-stars-1920x1080.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Space backgrounds/nawa-space-post-1080.png",
+          "id": "65e8bd498d61826740c82c6b6d7e016e"
+        },
+        {
+          "path": "assets/Space backgrounds/nawa-space-post-1080.svg",
+          "id": "7c8360ba9067f7bfcf9d2ec534120ddb"
+        },
+        {
+          "path": "assets/Space backgrounds/nawa-space-story-1080x1920.png",
+          "id": "60e1f377a78f10f56f7ab80f53502828"
+        },
+        {
+          "path": "assets/Space backgrounds/nawa-space-story-1080x1920.svg",
+          "id": "2fd119820faa053e5392e0b4a9e98883"
+        },
+        {
+          "path": "assets/Space backgrounds/nawa-space-wide-1920x1080.png",
+          "id": "2e4ce582a50bc0eed931fe4ec5615fcc"
+        },
+        {
+          "path": "assets/Space backgrounds/nawa-space-wide-1920x1080.svg",
+          "id": "84adee350032114bf2be0b95f36360c0"
+        },
+        {
+          "path": "assets/Space backgrounds/nawa-space-linkedin-1584x396.png",
+          "id": "0797e48d6d0f73872cb3c66b58ee2a7c"
+        },
+        {
+          "path": "assets/Space backgrounds/nawa-space-linkedin-1584x396.svg",
+          "id": "9a64edf8da4144c2b1756f81a5b6edcb"
+        },
+        {
+          "path": "assets/Space backgrounds/nawa-space-stars-1920x1080.png",
+          "id": "9512dfc65d146e825a8e520ed9df78e5"
+        },
+        {
+          "path": "assets/Space backgrounds/nawa-space-stars-1920x1080.svg",
+          "id": "615a2af48f0a8b96416bf38b79cc9487"
+        }
+      ]
+    },
+    {
+      "name": "Patterns",
+      "tile": "l",
+      "order": [
+        "nawa-pattern-hexgrid-1920x1080.png",
+        "nawa-pattern-hexgrid-1920x1080.svg",
+        "nawa-pattern-orbits-1920x1080.png",
+        "nawa-pattern-orbits-1920x1080.svg",
+        "nawa-pattern-dust-1920x1080.png",
+        "nawa-pattern-dust-1920x1080.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Patterns/nawa-pattern-hexgrid-1920x1080.png",
+          "id": "1dfe4e91770e32889e78928d63bcc447"
+        },
+        {
+          "path": "assets/Patterns/nawa-pattern-hexgrid-1920x1080.svg",
+          "id": "c27690192d96304473a4e7f3af9e3113"
+        },
+        {
+          "path": "assets/Patterns/nawa-pattern-orbits-1920x1080.png",
+          "id": "be722f5711836a05a79bc7ffd5ec2dcd"
+        },
+        {
+          "path": "assets/Patterns/nawa-pattern-orbits-1920x1080.svg",
+          "id": "aa6b07f40c51c1bc8e253ab84bdd9750"
+        },
+        {
+          "path": "assets/Patterns/nawa-pattern-dust-1920x1080.png",
+          "id": "81696068475f547a70f4c040ec2d9a96"
+        },
+        {
+          "path": "assets/Patterns/nawa-pattern-dust-1920x1080.svg",
+          "id": "c7a8170f79761ba1f317fd5552a2aa7b"
+        }
+      ]
+    },
+    {
+      "name": "NAWA BOS"
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Brand book/NAWA-Brand-Guidelines.pdf": {
+        "store": "blob",
+        "id": "a2806cf9f859f7d5784c19a5540286c3",
+        "bytes": 6024228,
+        "type": "application/pdf"
+      },
+      "assets/NAWA Logo/WhatsApp Image 2026-05-08 at 11.29.48 PM.jpeg": {
+        "store": "blob",
+        "id": "759664ea670b6e0d16804574062a3853",
+        "sha256": "4e7f6158e79eab5aca0733ba99a7ac898fc7515fd516afc82966889bc689489d",
+        "bytes": 11099,
+        "type": "image/jpeg"
+      },
+      "assets/NAWA Logo/icons/apple-touch-icon-180.png": {
+        "store": "blob",
+        "id": "925046a824798a11e4371d5626c815a5",
+        "bytes": 4062,
+        "type": "image/png"
+      },
+      "assets/NAWA Logo/icons/favicon-16.png": {
+        "store": "blob",
+        "id": "29955bafe3320cc3165dd218bd72d571",
+        "bytes": 386,
+        "type": "image/png"
+      },
+      "assets/NAWA Logo/icons/favicon-32.png": {
+        "store": "blob",
+        "id": "38ef8e8994ab22715329d73642b10630",
+        "bytes": 788,
+        "type": "image/png"
+      },
+      "assets/NAWA Logo/icons/favicon-48.png": {
+        "store": "blob",
+        "id": "46bc6261876dc2cf800d08e8f5117538",
+        "bytes": 1143,
+        "type": "image/png"
+      },
+      "assets/NAWA Logo/icons/icon-192.png": {
+        "store": "blob",
+        "id": "b87a1d900a6cc9458fe3e3e7a3562120",
+        "bytes": 4191,
+        "type": "image/png"
+      },
+      "assets/NAWA Logo/icons/icon-512.png": {
+        "store": "blob",
+        "id": "a94f4d6466ef11926339a13d46bffcc8",
+        "bytes": 12484,
+        "type": "image/png"
+      },
+      "assets/NAWA Logo/icons/icon-maskable-512.png": {
+        "store": "blob",
+        "id": "300d1038786d0afef73ad410eb116a1f",
+        "bytes": 10307,
+        "type": "image/png"
+      },
+      "assets/NAWA Logo/icons/nawa-app-icon-maskable.svg": {
+        "store": "blob",
+        "id": "4115695de3258a6d21df7397a701f049",
+        "bytes": 642,
+        "type": "image/svg+xml"
+      },
+      "assets/NAWA Logo/icons/nawa-app-icon.svg": {
+        "store": "blob",
+        "id": "85bf34ba8b37f6d42c0a62fc431caf16",
+        "bytes": 642,
+        "type": "image/svg+xml"
+      },
+      "assets/NAWA Logo/icons/nawa-favicon.svg": {
+        "store": "blob",
+        "id": "fca3b02f71c3095cebaae4515c872418",
+        "bytes": 632,
+        "type": "image/svg+xml"
+      },
+      "assets/NAWA Logo/lockups/nawa-lockup-horizontal-ar-black.svg": {
+        "store": "blob",
+        "id": "05ade00dde7ac81c7df7fa9a8ab79b46",
+        "bytes": 4863,
+        "type": "image/svg+xml"
+      },
+      "assets/NAWA Logo/lockups/nawa-lockup-horizontal-ar-gold.svg": {
+        "store": "blob",
+        "id": "c1e775a1f5eab1df1797378fa0d07a83",
+        "bytes": 4863,
+        "type": "image/svg+xml"
+      },
+      "assets/NAWA Logo/lockups/nawa-lockup-horizontal-ar-white.svg": {
+        "store": "blob",
+        "id": "021f55c35b5bd4864a6212274b67a254",
+        "bytes": 4863,
+        "type": "image/svg+xml"
+      },
+      "assets/NAWA Logo/lockups/nawa-lockup-horizontal-en-black.svg": {
+        "store": "blob",
+        "id": "ab066ac07a7c91428ff6c6a9152fe1f5",
+        "bytes": 1771,
+        "type": "image/svg+xml"
+      },
+      "assets/NAWA Logo/lockups/nawa-lockup-horizontal-en-gold.svg": {
+        "store": "blob",
+        "id": "ca7dde168d614c051a7564563cb81faf",
+        "bytes": 1771,
+        "type": "image/svg+xml"
+      },
+      "assets/NAWA Logo/lockups/nawa-lockup-horizontal-en-white.svg": {
+        "store": "blob",
+        "id": "5bb055a0548044fdca9462c85b70154a",
+        "bytes": 1771,
+        "type": "image/svg+xml"
+      },
+      "assets/NAWA Logo/lockups/nawa-lockup-stacked-ar-black.svg": {
+        "store": "blob",
+        "id": "e8b25dba9a1865e8bceaed709e294faf",
+        "bytes": 4046,
+        "type": "image/svg+xml"
+      },
+      "assets/NAWA Logo/lockups/nawa-lockup-stacked-ar-white.svg": {
+        "store": "blob",
+        "id": "c65ab7805347ac0c6d9ff36dd39a2f46",
+        "bytes": 4046,
+        "type": "image/svg+xml"
+      },
+      "assets/NAWA Logo/lockups/nawa-lockup-stacked-en-black.svg": {
+        "store": "blob",
+        "id": "f8c3a6b0515e831cf2e2177849115f99",
+        "bytes": 1704,
+        "type": "image/svg+xml"
+      },
+      "assets/NAWA Logo/lockups/nawa-lockup-stacked-en-white.svg": {
+        "store": "blob",
+        "id": "739f92f1b5e476c2cdeb61c0202646c4",
+        "bytes": 1704,
+        "type": "image/svg+xml"
+      },
+      "assets/NAWA Logo/nawa-avatar.svg": {
+        "store": "blob",
+        "id": "8c953e678dd214de007d52b53f4b058f",
+        "bytes": 636,
+        "type": "image/svg+xml"
+      },
+      "assets/NAWA Logo/nawa-mark-black.svg": {
+        "store": "blob",
+        "id": "75cafdf366c07910f7985e3a545a82be",
+        "bytes": 530,
+        "type": "image/svg+xml"
+      },
+      "assets/NAWA Logo/nawa-mark-gold.svg": {
+        "store": "blob",
+        "id": "7dd89dba735f1dd9ea80b94aca02224a",
+        "bytes": 530,
+        "type": "image/svg+xml"
+      },
+      "assets/NAWA Logo/nawa-mark-source.png": {
+        "store": "blob",
+        "id": "7e1071cc5f0b2f5984f80da09bb230f2",
+        "bytes": 12190,
+        "type": "image/png"
+      },
+      "assets/NAWA Logo/nawa-mark-white.svg": {
+        "store": "blob",
+        "id": "32d261c419fc6d05d76509c2028627c8",
+        "bytes": 530,
+        "type": "image/svg+xml"
+      },
+      "assets/Patterns/nawa-pattern-dust-1920x1080.png": {
+        "store": "blob",
+        "id": "81696068475f547a70f4c040ec2d9a96",
+        "bytes": 58093,
+        "type": "image/png"
+      },
+      "assets/Patterns/nawa-pattern-dust-1920x1080.svg": {
+        "store": "blob",
+        "id": "c7a8170f79761ba1f317fd5552a2aa7b",
+        "bytes": 200312,
+        "type": "image/svg+xml"
+      },
+      "assets/Patterns/nawa-pattern-hexgrid-1920x1080.png": {
+        "store": "blob",
+        "id": "1dfe4e91770e32889e78928d63bcc447",
+        "bytes": 204432,
+        "type": "image/png"
+      },
+      "assets/Patterns/nawa-pattern-hexgrid-1920x1080.svg": {
+        "store": "blob",
+        "id": "c27690192d96304473a4e7f3af9e3113",
+        "bytes": 28005,
+        "type": "image/svg+xml"
+      },
+      "assets/Patterns/nawa-pattern-orbits-1920x1080.png": {
+        "store": "blob",
+        "id": "be722f5711836a05a79bc7ffd5ec2dcd",
+        "bytes": 155500,
+        "type": "image/png"
+      },
+      "assets/Patterns/nawa-pattern-orbits-1920x1080.svg": {
+        "store": "blob",
+        "id": "aa6b07f40c51c1bc8e253ab84bdd9750",
+        "bytes": 1376,
+        "type": "image/svg+xml"
+      },
+      "assets/Space backgrounds/nawa-space-linkedin-1584x396.png": {
+        "store": "blob",
+        "id": "0797e48d6d0f73872cb3c66b58ee2a7c",
+        "bytes": 232079,
+        "type": "image/png"
+      },
+      "assets/Space backgrounds/nawa-space-linkedin-1584x396.svg": {
+        "store": "blob",
+        "id": "9a64edf8da4144c2b1756f81a5b6edcb",
+        "bytes": 181608,
+        "type": "image/svg+xml"
+      },
+      "assets/Space backgrounds/nawa-space-post-1080.png": {
+        "store": "blob",
+        "id": "65e8bd498d61826740c82c6b6d7e016e",
+        "bytes": 324095,
+        "type": "image/png"
+      },
+      "assets/Space backgrounds/nawa-space-post-1080.svg": {
+        "store": "blob",
+        "id": "7c8360ba9067f7bfcf9d2ec534120ddb",
+        "bytes": 204011,
+        "type": "image/svg+xml"
+      },
+      "assets/Space backgrounds/nawa-space-stars-1920x1080.png": {
+        "store": "blob",
+        "id": "9512dfc65d146e825a8e520ed9df78e5",
+        "bytes": 362340,
+        "type": "image/png"
+      },
+      "assets/Space backgrounds/nawa-space-stars-1920x1080.svg": {
+        "store": "blob",
+        "id": "615a2af48f0a8b96416bf38b79cc9487",
+        "bytes": 173423,
+        "type": "image/svg+xml"
+      },
+      "assets/Space backgrounds/nawa-space-story-1080x1920.png": {
+        "store": "blob",
+        "id": "60e1f377a78f10f56f7ab80f53502828",
+        "bytes": 611815,
+        "type": "image/png"
+      },
+      "assets/Space backgrounds/nawa-space-story-1080x1920.svg": {
+        "store": "blob",
+        "id": "2fd119820faa053e5392e0b4a9e98883",
+        "bytes": 291360,
+        "type": "image/svg+xml"
+      },
+      "assets/Space backgrounds/nawa-space-wide-1920x1080.png": {
+        "store": "blob",
+        "id": "2e4ce582a50bc0eed931fe4ec5615fcc",
+        "bytes": 549697,
+        "type": "image/png"
+      },
+      "assets/Space backgrounds/nawa-space-wide-1920x1080.svg": {
+        "store": "blob",
+        "id": "84adee350032114bf2be0b95f36360c0",
+        "bytes": 304938,
+        "type": "image/svg+xml"
+      }
+    },
+    "blobBytesUsed": 9999506
+  }
+}
